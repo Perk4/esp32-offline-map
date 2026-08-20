@@ -1,13 +1,11 @@
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
+import importlib.util
 import os
 import struct
 import subprocess
+import sys
 import tempfile
 import unittest
+from pathlib import Path
 
 from offline_map import HEADER_SIZE, MAGIC, Camera, pack_rgb565
 from offline_map.blit import rgb565_to_rgb888, write_ppm
@@ -132,9 +130,7 @@ def _ppm_size(path: Path) -> tuple[int, int]:
 
 class TestSim(unittest.TestCase):
     def test_headless_dump_matches_window(self) -> None:
-        try:
-            import pygame  # noqa: F401
-        except ImportError:
+        if importlib.util.find_spec("pygame") is None:
             self.skipTest("pygame missing")
         tile_size = 8
         tiles = {
@@ -172,7 +168,7 @@ class TestSim(unittest.TestCase):
             w, h = _ppm_size(dump_path)
             self.assertEqual((w, h), (SCREEN_W, SCREEN_H))
             raw = dump_path.read_bytes()
-            header, _, pixels = raw.partition(b"255\n")
+            _, _, pixels = raw.partition(b"255\n")
             self.assertEqual(len(pixels), SCREEN_W * SCREEN_H * 3)
 
 

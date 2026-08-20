@@ -17,9 +17,9 @@ The file starts with magic `MAP565`, a newline, and a NUL, then `tile_size`, `co
 python -m offline_map.sim
 ```
 
-If you omit `--map`, the simulator packs `fixtures/demo.map` as a 2 by 2 grid of 256px synthetic tiles and opens a 320 by 240 window titled "offline map". Left-drag pans. The map follows the pointer. The wheel zooms at the cursor. Arrow keys pan. `+` and `-` zoom at the center.
+If you omit `--map`, the simulator opens `fixtures/demo.map`. When that file is missing, it packs a 2 by 2 grid of 256px synthetic tiles first. The window is 320 by 240 and titled "offline map". Left-drag pans. The map follows the pointer. The wheel zooms at the cursor. Arrow keys pan. `+` and `-` zoom at the center.
 
-Headless dump for CI.
+Dump one frame without a window:
 
 ```
 SDL_VIDEODRIVER=dummy python -m offline_map.sim --map fixtures/demo.map --frames 1 --dump /tmp/view.ppm

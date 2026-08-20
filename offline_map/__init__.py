@@ -13,7 +13,6 @@ class GridHeader:
     tile_size: int
     cols: int
     rows: int
-    HEADER_SIZE = HEADER_SIZE
 
     @property
     def world_w(self) -> int:

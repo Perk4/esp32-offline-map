@@ -18,7 +18,8 @@ DEFAULT_MAP = Path("fixtures/demo.map")
 def ensure_map(path: str | None) -> Path:
     if path is not None:
         return Path(path)
-    pack_main(["--out", str(DEFAULT_MAP), "--cols", "2", "--rows", "2", "--tile-size", "256"])
+    if not DEFAULT_MAP.is_file():
+        pack_main(["--out", str(DEFAULT_MAP), "--cols", "2", "--rows", "2", "--tile-size", "256"])
     return DEFAULT_MAP
 
 
@@ -33,7 +34,7 @@ def run(map_path: Path, frames: int, dump: str | None) -> None:
     dragging = False
     frame = 0
     running = True
-    rgb = b""
+    rgb = bytes(SCREEN_W * SCREEN_H * 3)
     while running:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
